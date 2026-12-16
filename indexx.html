@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect | Event Management</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #172033;
+      background: #f4f7fb;
+    }
+    header {
+      background: #172554;
+      color: white;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header h1 { margin: 0; font-size: 24px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+    .hero {
+      padding: 70px 8%;
+      color: white;
+      background: linear-gradient(120deg, #2563eb, #7c3aed);
+    }
+    .hero h2 { font-size: 42px; margin: 0 0 12px; }
+    .hero p { font-size: 18px; }
+    .button {
+      display: inline-block;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #fbbf24;
+      color: #172033;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    section { padding: 42px 8%; }
+    .events {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .card, form, #registrations {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px #17203312;
+    }
+    .card h3 { color: #1d4ed8; }
+    .date { color: #64748b; }
+    form { max-width: 520px; }
+    input, select {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+    }
+    #message { font-weight: bold; color: #15803d; }
+    footer {
+      background: #172554;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎓 CampusConnect</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#register">Register</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <h2>Campus events, all in one place</h2>
+      <p>Discover events, meet people, and be part of campus life.</p>
+      <a class="button" href="#events">Explore Events</a>
+    </section>
+
+    <section id="events">
+      <h2>Upcoming Events</h2>
+      <div class="events">
+        <article class="card">
+          <h3>Tech Fest 2026</h3>
+          <p class="date">📅 20 January 2026 · 📍 Main Auditorium</p>
+          <p>Join coding contests, project displays, and technology talks.</p>
+        </article>
+        <article class="card">
+          <h3>Campus Music Day</h3>
+          <p class="date">📅 28 January 2026 · 📍 Open Air Stage</p>
+          <p>Enjoy student performances and live music on campus.</p>
+        </article>
+        <article class="card">
+          <h3>Sports Meet</h3>
+          <p class="date">📅 5 February 2026 · 📍 College Ground</p>
+          <p>Take part in team games and cheer for your department.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="register">
+      <h2>Register for an Event</h2>
+      <form id="eventForm">
+        <label for="studentName">Your name</label>
+        <input id="studentName" required placeholder="Enter your name">
+
+        <label for="email">Email</label>
+        <input id="email" type="email" required placeholder="you@example.com">
+
+        <label for="eventName">Choose an event</label>
+        <select id="eventName" required>
+          <option value="">Select an event</option>
+          <option>Tech Fest 2026</option>
+          <option>Campus Music Day</option>
+          <option>Sports Meet</option>
+        </select>
+
+        <button class="button" type="submit">Submit Registration</button>
+        <p id="message"></p>
+      </form>
+
+      <div id="registrations"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>CampusConnect · Campus Event Management</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("eventForm");
+    const message = document.getElementById("message");
+    const registrations = document.getElementById("registrations");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("studentName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const eventName = document.getElementById("eventName").value;
+
+      if (!name || !email || !eventName) {
+        message.textContent = "Please fill in all fields.";
+        return;
+      }
+
+      const entry = document.createElement("p");
+      entry.textContent = `${name} registered for ${eventName} (${email})`;
+      registrations.appendChild(entry);
+
+      message.textContent = "Registration successful!";
+      form.reset();
+    });
+  </script>
+</body>
+</html>

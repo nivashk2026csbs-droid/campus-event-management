@@ -1,0 +1,198 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f7f6ef;
+  color: #18352a;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8%;
+  background: white;
+}
+
+header h1 {
+  margin: 0;
+  color: #286347;
+  font-size: 24px;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  color: #18352a;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #e76f45;
+}
+
+.hero {
+  padding: 75px 8%;
+  background: #dce9d9;
+}
+
+.hero h2 {
+  max-width: 600px;
+  margin: 0 0 16px;
+  font-size: 48px;
+}
+
+.hero p {
+  margin-bottom: 25px;
+  color: #58665d;
+}
+
+.button,
+.register-button {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 4px;
+  background: #18352a;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.button:hover,
+.register-button:hover {
+  background: #286347;
+}
+
+main {
+  padding: 55px 8%;
+}
+
+main h2 {
+  margin-top: 0;
+  font-size: 32px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.controls input,
+.controls select {
+  padding: 11px;
+  border: 1px solid #ccd4ca;
+  border-radius: 4px;
+  background: white;
+}
+
+.controls input {
+  flex: 1;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.event-card {
+  position: relative;
+  padding: 22px;
+  border: 1px solid #e0e3da;
+  border-radius: 6px;
+  background: white;
+}
+
+.event-card h3 {
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+
+.event-card p {
+  color: #68736b;
+  line-height: 1.5;
+}
+
+.event-card .category {
+  color: #286347;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.event-date {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: #e76f45;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.event-card .location {
+  font-size: 13px;
+}
+
+.about {
+  margin-top: 60px;
+  padding: 30px;
+  background: #e9eee4;
+  border-radius: 6px;
+}
+
+footer {
+  padding: 20px;
+  background: #18352a;
+  color: white;
+  text-align: center;
+}
+
+.message {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  padding: 14px 18px;
+  border-radius: 4px;
+  background: #18352a;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.message.show {
+  opacity: 1;
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 16px 5%;
+  }
+
+  .hero {
+    padding: 55px 6%;
+  }
+
+  .hero h2 {
+    font-size: 36px;
+  }
+
+  main {
+    padding: 40px 6%;
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+}

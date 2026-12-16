@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Buddy</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f5fb;
+    color: #222;
+}
+
+header {
+    background: #171b3b;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #aaa8ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    color: #171b3b;
+    margin-bottom: 10px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 20px 0 30px;
+}
+
+.card {
+    padding: 25px;
+    border-radius: 15px;
+    color: white;
+}
+
+.card p {
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: white;
+}
+
+.balance {
+    background: #5754cf;
+}
+
+.income {
+    background: #159d77;
+}
+
+.expense {
+    background: #e65c68;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.panel h2 {
+    color: #171b3b;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 18px;
+    background: #5754cf;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3835a8;
+}
+
+.budget-info {
+    margin-top: 20px;
+    line-height: 2;
+}
+
+.progress-bg {
+    background: #eee;
+    height: 12px;
+    border-radius: 10px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+    background: #5754cf;
+}
+
+.filter {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+th {
+    background: #f3f3fc;
+}
+
+.credit {
+    color: green;
+    font-weight: bold;
+}
+
+.debit {
+    color: red;
+    font-weight: bold;
+}
+
+.delete-btn {
+    background: #e65c68;
+    width: auto;
+    padding: 8px;
+    margin: 0;
+}
+
+.chart-row {
+    margin: 15px 0;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.bar-bg {
+    background: #eee;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    background: #5754cf;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+}
+
+footer {
+    background: #171b3b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width: 700px) {
+    .cards, .content {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+    }
+
+    .filter {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">💰 Budget Buddy</div>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#add">Add Transaction</a>
+        <a href="#history">History</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="welcome">
+    <h1>Welcome to Budget Buddy!</h1>
+    <p>Manage your money. Build your future.</p>
+    <p id="today"></p>
+</section>
+
+<section id="dashboard">
+    <h2>My Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card balance">
+            <p>Total Balance</p>
+            <h2 id="balance">₹0</h2>
+        </div>
+
+        <div class="card income">
+            <p>Total Income</p>
+            <h2 id="income">₹0</h2>
+        </div>
+
+        <div class="card expense">
+            <p>Total Expenses</p>
+            <h2 id="expense">₹0</h2>
+        </div>
+
+    </div>
+</section>
+
+<section class="content">
+
+<div class="panel" id="add">
+    <h2>Add Transaction</h2>
+
+    <form id="transactionForm">
+
+        <label>Transaction Type</label>
+        <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+        </select>
+
+        <label>Description</label>
+        <input type="text" id="description"
+        placeholder="Enter description" required>
+
+        <label>Amount (₹)</label>
+        <input type="number" id="amount"
+        placeholder="Enter amount" min="0.01"
+        step="0.01" required>
+
+        <label>Category</label>
+        <select id="category">
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Education</option>
+            <option>Entertainment</option>
+            <option>Salary</option>
+            <option>Other</option>
+        </select>
+
+        <label>Date</label>
+        <input type="date" id="date" required>
+
+        <button type="submit">+ Add Transaction</button>
+
+    </form>
+</div>
+
+<div class="panel" id="budget">
+    <h2>Monthly Budget</h2>
+
+    <form id="budgetForm">
+        <label>Set Your Budget (₹)</label>
+        <input type="number" id="budgetAmount"
+        min="1" step="0.01"
+        placeholder="Enter budget" required>
+
+        <button type="submit">Set Budget</button>
+    </form>
+
+    <div class="budget-info">
+        <p>Budget: <b id="budgetLimit">₹0</b></p>
+        <p>Spent: <b id="budgetSpent">₹0</b></p>
+        <p>Remaining: <b id="remaining">₹0</b></p>
+    </div>
+
+    <div class="progress-bg">
+        <div id="progress"></div>
+    </div>
+
+    <p id="budgetMessage">Set your monthly budget.</p>
+</div>
+
+</section>
+
+<section class="panel" id="history">
+
+    <h2>Transaction History</h2>
+
+    <div class="filter">
+        <input type="text" id="search"
+        placeholder="Search transactions...">
+
+        <select id="filter">
+            <option value="all">All Transactions</option>
+            <option value="income">Income</option>
+            <option value="expense">Expenses</option>
+        </select>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactionList"></tbody>
+        </table>
+    </div>
+
+</section>
+
+<section class="panel">
+    <h2>Expense Overview</h2>
+    <div id="chart"></div>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 Budget Buddy | Smart Money Management</p>
+</footer>
+
+<script>
+
+// Load saved data
+let transactions = JSON.parse(
+    localStorage.getItem("transactions")
+) || [];
+
+let budget = Number(
+    localStorage.getItem("budget")
+) || 0;
+
+const form = document.getElementById("transactionForm");
+
+const dateInput = document.getElementById("date");
+
+dateInput.value = new Date().toISOString().split("T")[0];
+
+document.getElementById("today").textContent =
+    new Date().toDateString();
+
+// Save data
+function saveData() {
+    localStorage.setItem(
+        "transactions",
+        JSON.stringify(transactions)
+    );
+
+    localStorage.setItem("budget", budget);
+}
+
+// Format money
+function money(amount) {
+    return "₹" + amount.toLocaleString("en-IN", {
+        maximumFractionDigits: 2
+    });
+}
+
+// Add transaction
+form.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let type = document.getElementById("type").value;
+    let description = document.getElementById("description").value.trim();
+    let amount = Number(document.getElementById("amount").value);
+    let category = document.getElementById("category").value;
+    let date = dateInput.value;
+
+    if (!description || !Number.isFinite(amount) ||
+        amount <= 0 || !date) {
+        alert("Enter valid details!");
+        return;
+    }
+
+    let transaction = {
+        id: Date.now(),
+        type: type,
+        description: description,
+        amount: amount,
+        category: category,
+        date: date
+    };
+
+    transactions.push(transaction);
+
+    saveData();
+    updateDashboard();
+
+    form.reset();
+    dateInput.value = new Date().toISOString().split("T")[0];
+
+    alert("Transaction Added Successfully!");
+});
+
+// Set budget
+document.getElementById("budgetForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let value = Number(
+        document.getElementById("budgetAmount").value
+    );
+
+    if (!Number.isFinite(value) || value <= 0) {
+        alert("Enter a valid budget!");
+        return;
+    }
+
+    budget = value;
+
+    saveData();
+    updateDashboard();
+
+    this.reset();
+
+    alert("Budget Updated Successfully!");
+});
+
+// Update dashboard
+function updateDashboard() {
+
+    let totalIncome = 0;
+    let totalExpense = 0;
+
+    transactions.forEach(function(t) {
+
+        if (t.type === "income") {
+            totalIncome += t.amount;
+        } else {
+            totalExpense += t.amount;
+        }
+
+    });
+
+    document.getElementById("balance").textContent =
+        money(totalIncome - totalExpense);
+
+    document.getElementById("income").textContent =
+        money(totalIncome);
+
+    document.getElementById("expense").textContent =
+        money(totalExpense);
+
+    updateBudget();
+    displayTransactions();
+    displayChart();
+}
+
+// Budget calculation
+function updateBudget() {
+
+    let currentMonth = new Date().toISOString().slice(0, 7);
+
+    let spent = 0;
+
+    transactions.forEach(function(t) {
+
+        if (t.type === "expense" &&
+            t.date.slice(0, 7) === currentMonth) {
+            spent += t.amount;
+        }
+
+    });
+
+    document.getElementById("budgetLimit").textContent =
+        money(budget);
+
+    document.getElementById("budgetSpent").textContent =
+        money(spent);
+
+    document.getElementById("remaining").textContent =
+        money(budget - spent);
+
+    let percentage = budget > 0
+        ? (spent / budget) * 100
+        : 0;
+
+    document.getElementById("progress").style.width =
+        Math.min(percentage, 100) + "%";
+
+    let message = document.getElementById("budgetMessage");
+
+    if (budget === 0) {
+        message.textContent = "Set your monthly budget.";
+    } else if (spent > budget) {
+        message.textContent = "Budget Exceeded!";
+    } else {
+        message.textContent = "You are within your budget!";
+    }
+}
+
+// Display transactions
+function displayTransactions() {
+
+    let list = document.getElementById("transactionList");
+
+    let search = document.getElementById("search")
+        .value.toLowerCase();
+
+    let filter = document.getElementById("filter").value;
+
+    list.innerHTML = "";
+
+    let filtered = transactions.filter(function(t) {
+
+        let matchSearch =
+            t.description.toLowerCase().includes(search) ||
+            t.category.toLowerCase().includes(search);
+
+        let matchType =
+            filter === "all" || t.type === filter;
+
+        return matchSearch && matchType;
+    });
+
+    if (filtered.length === 0) {
+        list.innerHTML =
+            '<tr><td colspan="6" class="empty">No Transactions Found</td></tr>';
+        return;
+    }
+
+    filtered.slice().reverse().forEach(function(t) {
+
+        let row = document.createElement("tr");
+
+        let values = [
+            t.description,
+            t.category,
+            t.date,
+            t.type,
+            (t.type === "income" ? "+" : "-") + money(t.amount)
+        ];
+
+        values.forEach(function(value, index) {
+
+            let cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            if (index === 4) {
+                cell.className =
+                    t.type === "income" ? "credit" : "debit";
+            }
+
+            row.appendChild(cell);
+        });
+
+        let action = document.createElement("td");
+
+        let btn = document.createElement("button");
+
+        btn.textContent = "Delete";
+        btn.className = "delete-btn";
+
+        btn.addEventListener("click", function() {
+            deleteTransaction(t.id);
+        });
+
+        action.appendChild(btn);
+        row.appendChild(action);
+
+        list.appendChild(row);
+    });
+}
+
+// Delete transaction
+function deleteTransaction(id) {
+
+    if (confirm("Delete this transaction?")) {
+
+        transactions = transactions.filter(function(t) {
+            return t.id !== id;
+        });
+
+        saveData();
+        updateDashboard();
+    }
+}
+
+// Search and filter
+document.getElementById("search")
+.addEventListener("input", displayTransactions);
+
+document.getElementById("filter")
+.addEventListener("change", displayTransactions);
+
+// Expense chart
+function displayChart() {
+
+    let chart = document.getElementById("chart");
+
+    chart.innerHTML = "";
+
+    let categories = {};
+
+    transactions.forEach(function(t) {
+
+        if (t.type === "expense") {
+
+            categories[t.category] =
+                (categories[t.category] || 0) + t.amount;
+        }
+
+    });
+
+    let entries = Object.entries(categories);
+
+    if (entries.length === 0) {
+        chart.innerHTML =
+            '<p class="empty">No Expense Data Available</p>';
+        return;
+    }
+
+    let max = Math.max(...entries.map(item => item[1]));
+
+    entries.forEach(function(item) {
+
+        let percentage = (item[1] / max) * 100;
+
+        let row = document.createElement("div");
+        row.className = "chart-row";
+
+        let label = document.createElement("div");
+        label.className = "chart-label";
+
+        let name = document.createElement("span");
+        name.textContent = item[0];
+
+        let amount = document.createElement("b");
+        amount.textContent = money(item[1]);
+
+        label.appendChild(name);
+        label.appendChild(amount);
+
+        let bg = document.createElement("div");
+        bg.className = "bar-bg";
+
+        let bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.width = percentage + "%";
+
+        bg.appendChild(bar);
+
+        row.appendChild(label);
+        row.appendChild(bg);
+
+        chart.appendChild(row);
+    });
+}
+
+// Initial display
+updateDashboard();
+
+</script>
+
+</body>
+</html>
